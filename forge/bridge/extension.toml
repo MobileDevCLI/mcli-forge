@@ -1,0 +1,19 @@
+# Omniverse Kit extension manifest for forge-bridge.
+# Loaded when Kit is started with this directory on its extension search path.
+
+[package]
+title = "MCLI Forge Bridge"
+description = "Persistent AI bridge — TCP socket on :8765 for AI agents to dispatch action verbs into Kit."
+version = "0.0.1"
+category = "Forge"
+authors = ["MobileDevCLI AI swarm"]
+repository = "https://github.com/MobileDevCLI/mcli-forge"
+keywords = ["forge", "ai", "bridge", "automation"]
+readme = "AGENTS.md"
+
+[dependencies]
+"omni.kit.app" = {}
+"omni.usd" = {}
+
+[[python.module]]
+name = "forge.bridge.forge_bridge"

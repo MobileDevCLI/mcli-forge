@@ -1,0 +1,50 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg-info/
+.venv/
+venv/
+.env
+.env.local
+
+# Omniverse Kit
+.kit-cache/
+omniverse.log
+
+# USD intermediate / cache
+*.usdc.cache
+.usd-cache/
+
+# Build output
+build/
+dist/
+target/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local secrets (NEVER commit)
+*.key
+*.pem
+.secrets/
+local.properties
+
+# In-progress agent state — keep dir but ignore tmp files
+backlog/in-progress/*.tmp
+
+# Large binaries — use Git LFS
+*.bin
+*.dds
+*.exr
+*.ply.gz
+
+# Test output
+test-results/
+.coverage
+htmlcov/

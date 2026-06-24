@@ -1,0 +1,139 @@
+# Quality gates declaration.
+# Every gate has a stable ID. Adding/removing gates requires an RFC.
+
+asset:
+  - id: G-asset-1
+    name: poly_count_within_tier
+    description: "GLTF poly count is within the declared tier limit"
+    severity: blocking
+    parameters:
+      tier_limits:
+        hero: 50000
+        npc: 25000
+        prop: 10000
+        set_dressing: 5000
+
+  - id: G-asset-2
+    name: pbr_textures_present
+    description: "PBR textures present (basecolor, normal, MRA) and ≤ 2048x2048"
+    severity: blocking
+
+  - id: G-asset-3
+    name: manifold_geometry
+    description: "No degenerate triangles, no NaN UVs, manifold geometry"
+    severity: blocking
+
+  - id: G-asset-4
+    name: bone_count_appropriate
+    description: "Bones ≤ 80 for animated assets, 0 for static"
+    severity: blocking
+
+  - id: G-asset-5
+    name: license_metadata_present
+    description: "Asset license metadata declared in sidecar JSON"
+    severity: blocking
+
+action:
+  - id: G-action-1
+    name: verb_declared
+    description: "Verb has spec file in docs/actions/<verb>.md"
+    severity: blocking
+
+  - id: G-action-2
+    name: params_typed_correctly
+    description: "All required parameters present and match declared types"
+    severity: blocking
+
+  - id: G-action-3
+    name: preconditions_met
+    description: "All preconditions declared in the spec pass"
+    severity: blocking
+
+  - id: G-action-4
+    name: postconditions_verified
+    description: "All postconditions declared in the spec are observable after dispatch"
+    severity: blocking
+
+build:
+  - id: G-build-1
+    name: ruff_lint_clean
+    description: "ruff check passes with no warnings"
+    severity: blocking
+
+  - id: G-build-2
+    name: ruff_format_clean
+    description: "ruff format --check passes"
+    severity: blocking
+
+  - id: G-build-3
+    name: pytest_passes
+    description: "pytest tests/ exits 0 with no failures"
+    severity: blocking
+
+  - id: G-build-4
+    name: mypy_clean
+    description: "mypy advisory in pre-Phase-1, strict afterward"
+    severity: advisory
+
+scene:
+  - id: G-scene-1
+    name: fps_budget
+    description: "60 FPS on reference Android (Snapdragon 8 Gen 3) for the active scene"
+    severity: blocking
+    parameters:
+      target_fps: 60
+      reference_device: "Snapdragon 8 Gen 3"
+
+  - id: G-scene-2
+    name: frame_budget_per_subsystem
+    description: "Per-subsystem ms budgets within target"
+    severity: blocking
+    parameters:
+      render_ms: 8
+      physics_ms: 4
+      scripts_ms: 2
+      ecs_ms: 2
+
+  - id: G-scene-3
+    name: memory_budget
+    description: "Memory under tier ceiling"
+    severity: blocking
+    parameters:
+      showroom_max_gb: 1.0
+      city_block_max_gb: 4.0
+
+  - id: G-scene-4
+    name: no_broken_refs
+    description: "Every component points to a valid asset"
+    severity: blocking
+
+  - id: G-scene-5
+    name: actions_stable
+    description: "All declared actions used in the scene are stable (not experimental)"
+    severity: advisory
+
+coordination:
+  - id: G-coord-1
+    name: claim_valid
+    description: "PR has a corresponding claim in CLAIMS.md when it touches existing files"
+    severity: blocking
+
+  - id: G-coord-2
+    name: no_file_conflict
+    description: "PR doesn't modify files held by another active claim"
+    severity: blocking
+
+  - id: G-coord-3
+    name: verifier_approved
+    description: "At least one Verifier AI approved"
+    severity: blocking
+
+  - id: G-coord-4
+    name: decisions_updated
+    description: "DECISIONS.md updated if PR makes a non-trivial architectural call"
+    severity: blocking
+
+  - id: G-coord-5
+    name: manifest_consistent
+    description: "MANIFEST.md regenerated if repo shape changed"
+    severity: blocking

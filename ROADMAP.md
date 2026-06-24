@@ -4,21 +4,27 @@
 
 **Phase 0 — Foundation** (June 24 2026 → end of week)
 
-Goal: a running Omniverse Kit instance with the Forge bridge listening, AI editing a USD scene from a remote MobileCLI session.
+**Note:** Substrate amended per D-001b on 2026-06-24 — now Unreal Engine 5.8 (was Omniverse Kit). USD remains the world format. See `docs/decisions/D-001b.md`.
+
+Goal: a running UE5 instance in cloud with the Forge bridge listening, AI dispatching action verbs from a remote MobileCLI session over SSH tunnel.
 
 ### Phase 0 deliverables
 
 - [x] Repo created (`MobileDevCLI/mcli-forge`)
 - [x] AGENTS.md, ARCHITECTURE.md, ROADMAP.md, CONTRIBUTING_AI.md, DECISIONS.md, README.md
-- [ ] Cloud sandbox provisioned with Omniverse Kit (Lightning L4 OR NVIDIA Omniverse Cloud OR dedicated RTX VM)
-- [ ] `forge/bridge/forge_bridge.py` — Kit extension scaffold, opens socket on :8765
-- [ ] `scripts/connect.py` — local CLI that connects from MobileCLI → bridge, sends test command
-- [ ] First action verb: `load_scene` — declared in `docs/actions/load_scene.md`, implemented in bridge
-- [ ] First Kit smoke test: open empty USD stage, log "MCLI Forge online"
-- [ ] CI workflow: lint + unit tests on Python sources
-- [ ] First DECISIONS.md entry: D-001 (USD-first substrate)
+- [x] `forge/bridge/forge_bridge.py` — host-agnostic Forge bridge, opens socket on :8765
+- [x] `scripts/connect.py` — local CLI that connects from MobileCLI → bridge, sends test commands
+- [x] First action verb: `load_scene` — spec at `docs/actions/load_scene.md`, UE handler at `forge/bridge/handlers/load_scene.py`
+- [x] CI workflow: ruff + pytest + AGENTS.md presence on every PR
+- [x] First DECISIONS.md entry: D-001 (USD-first substrate) + D-001b (UE5 authoring host)
+- [x] Provisioning runbook: `docs/runbooks/01-provision-ue5-host.md`
+- [x] Provisioning script: `scripts/provision-ue5.sh`
+- [ ] Cloud sandbox stood up (Lightning Studio with L4 / A10G OR Vast OR RunPod) — **HUMAN STEP**
+- [ ] UE5 installed on cloud host (script does this, requires Epic Games auth) — **HUMAN STEP** for OAuth
+- [ ] UE5 launched headless with `init_unreal.py` loading Forge bridge — script does this
+- [ ] First end-to-end ping from phone → SSH tunnel → cloud bridge → UE5 — **DEMO TARGET**
 
-**Exit criterion:** From the phone, run `mcli-forge ping` → response from the bridge running in cloud Kit instance. Then `mcli-forge dispatch '{"verb": "load_scene", "params": {"path": "test/empty.usda"}}'` → USD scene loaded in Kit.
+**Exit criterion:** From the phone, `python3 scripts/connect.py --host 127.0.0.1 ping` → `{pong: true}` returned from UE5 editor running on cloud. Then `python3 scripts/connect.py --host 127.0.0.1 dispatch '{"verb":"load_scene","params":{"path":"/Game/StarterContent/Maps/Minimal_Default"}}'` → UE5 loads the map, screenshot returned, viewable on phone.
 
 ## Phase 1 — First world (Week 2-4)
 

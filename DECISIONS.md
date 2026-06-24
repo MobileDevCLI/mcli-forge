@@ -4,7 +4,8 @@ Append-only index. Full text of each decision lives in `docs/decisions/D-<id>.md
 
 | ID | Date | Status | Title | Author |
 |---|---|---|---|---|
-| D-001 | 2026-06-24 | accepted | NVIDIA Omniverse Kit + USD as engine substrate | director-opus-4-7 |
+| D-001 | 2026-06-24 | superseded-by D-001b | NVIDIA Omniverse Kit + USD as engine substrate | director-opus-4-7 |
+| D-001b | 2026-06-24 | accepted | Amendment: Unreal Engine 5.8 as primary authoring + runtime host; USD retained as format | director-opus-4-7 |
 
 ## Open RFCs
 
